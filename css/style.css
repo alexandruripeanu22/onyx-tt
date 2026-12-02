@@ -1499,3 +1499,13 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
 .text-legal p, .text-legal li { color: #c9ced6; font-size: .95rem; }
 .nota-legala { background: rgba(242,183,5,.12); border-left: 3px solid var(--auriu); padding: 12px 14px; color: #f2c94c; font-size: .9rem; margin-bottom: 30px; }
 @media (max-width: 820px) { .legal { grid-template-columns: 1fr; } .cuprins-legal { position: static; } }
+
+/* ===== Carduri de preț: butonul apare la hover sau la click ===== */
+.card-pret { cursor: pointer; transition: border-color .2s, transform .2s; }
+.card-pret:not(.recomandat):hover, .card-pret:not(.recomandat).activ { border-color: #4a4f5a; }
+.card-pret:hover, .card-pret.activ { transform: translateY(-3px); }
+.card-pret > .buton, .card-pret > .butoane-contact { opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+.card-pret:hover > .buton, .card-pret:hover > .butoane-contact,
+.card-pret.activ > .buton, .card-pret.activ > .butoane-contact,
+.card-pret:focus-within > .buton, .card-pret:focus-within > .butoane-contact { opacity: 1; pointer-events: auto; transform: none; }
+.card-pret > .buton { align-self: flex-start; }

@@ -30,7 +30,8 @@ function cardAntrenorMare(a) {
 function deschideInscriere(p, tipCerere) {
   const u = utilizatorCurent();
   const copii = p.public === "copii";
-  deschideDialog(tipCerere === "gratuit" ? "Rezervă ședința gratuită" : "Înscrie-te la grupă", `
+  const titluDialog = { gratuit: "Rezervă ședința gratuită", sedinta: "Înscrie-te la o ședință", abonament: "Înscrie-te cu abonament lunar" }[tipCerere] || "Înscrie-te la grupă";
+  deschideDialog(titluDialog, `
     <form id="form-inscriere" novalidate>
       <p style="margin-top:0"><strong>${esc(p.titlu)}</strong>, ${esc(p.subtitlu.toLowerCase())}. ${esc(SALA_ONYX.nume)}, ${esc(SALA_ONYX.adresa)}.</p>
       <div class="camp-dublu">
@@ -182,6 +183,7 @@ function afiseaza() {
             <h3>O ședință</h3>
             <p class="suma">${p.pretSedinta} lei</p>
             <p>${DURATA_SEDINTA}, în grupă. Plătești la sală, când vii.</p>
+            <button class="buton buton-rosu" type="button" data-inscriere="sedinta">Înscrie-te</button>
           </div>
           <div class="card-pret recomandat">
             <span class="eticheta eticheta-promovat">Cel mai ales</span>
@@ -261,6 +263,9 @@ function afiseaza() {
     </section>`;
 
   zona.addEventListener("click", (e) => {
+    // pe telefon nu există hover: atingerea unui card de preț îi arată butonul
+    const card = e.target.closest(".card-pret");
+    if (card) zona.querySelectorAll(".card-pret").forEach((c) => c.classList.toggle("activ", c === card));
     const b = e.target.closest("[data-inscriere]");
     if (b) deschideInscriere(p, b.dataset.inscriere);
   });
