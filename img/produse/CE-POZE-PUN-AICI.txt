@@ -1,0 +1,28 @@
+Pune în acest folder pozele produselor demonstrative, cu exact aceste nume.
+Fiecare produs poate avea până la 4 poze:
+  - prima apare pe card și e poza principală;
+  - celelalte (cu -2, -3, -4 la final) apar în galeria produsului.
+Pozele 2, 3 și 4 sunt opționale: pune-le doar unde le ai.
+
+Numele de bază                 Produs
+paleta-donic-allround          Paletă completă Donic, allround
+fata-butterfly-tenergy05       Față Butterfly Tenergy 05, roșie
+lemn-stiga-carbon              Lemn Stiga ofensiv cu carbon
+pantofi-sala                   Pantofi de sală / tenis de masă
+tricou-tibhar                  Tricou de competiție Tibhar
+robot-joola                    Robot de antrenament Joola
+pantaloni-andro                Pantaloni scurți Andro
+lemn-allround-copii            Lemn allround (pentru copii)
+
+Exemplu pentru fața Tenergy:
+  fata-butterfly-tenergy05.jpg     poza principală
+  fata-butterfly-tenergy05-2.jpg   a doua poză
+  fata-butterfly-tenergy05-3.jpg   a treia poză
+  fata-butterfly-tenergy05-4.jpg   a patra poză
+
+Sfaturi:
+- Poze pe fundal alb sau deschis, cu produsul întreg.
+- Format JPG (extensia .jpg, cu litere mici), în jur de 800-1200 px lățime.
+- Dacă o poză lipsește sau are alt nume, site-ul o sare automat.
+- După ce adaugi pozele, apasă în pagina "Contul meu" pe
+  "Readu datele demonstrative" (o singură dată).

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evenimente | {nume}</title>
+  <meta name="description" content="Organizăm la cheie team building-uri, turnee de firmă și petreceri cu tenis de masă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="antet"></header>
+
+  <main>
+    <section class="titlu-pagina">
+      <div class="container">
+        <div>
+          <div>
+            <h1>Evenimente de tenis de masă, organizate la cheie</h1>
+            <p>Team building, turnee de firmă, zile de naștere sau concursuri pentru cluburi. Tu alegi data și numărul de participanți, noi ne ocupăm de sală, mese, arbitri și premii.</p>
+          </div>
+          <a class="buton buton-rosu" href="#cerere">Cere o ofertă</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pachete -->
+    <section class="sectiune">
+      <div class="container">
+        <div class="cap-sectiune">
+          <h2>Pachete</h2>
+          <p>Prețurile sunt orientative. Oferta finală depinde de oraș, de sală și de numărul de participanți.</p>
+        </div>
+        <div class="pachete" id="pachete"></div>
+      </div>
+    </section>
+
+    <!-- Pași -->
+    <section class="sectiune sectiune-masa">
+      <div class="container">
+        <h2>Cum lucrăm</h2>
+        <ol class="pasi">
+          <li>
+            <h3>Ne trimiți cererea</h3>
+            <p>Completezi formularul de mai jos cu data, orașul și numărul de participanți.</p>
+          </li>
+          <li>
+            <h3>Primești oferta</h3>
+            <p>În 24 de ore îți trimitem o ofertă cu sala, programul și prețul final.</p>
+          </li>
+          <li>
+            <h3>Pregătim totul</h3>
+            <p>Rezervăm sala, aducem mesele, paletele și mingile, pregătim tabloul și premiile.</p>
+          </li>
+          <li>
+            <h3>Voi doar jucați</h3>
+            <p>În ziua evenimentului, arbitrii și antrenorul nostru se ocupă de tot.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Formular -->
+    <section class="sectiune" id="cerere">
+      <div class="container doua-coloane">
+        <div>
+          <h2>Cere o ofertă</h2>
+          <p>Răspundem în maximum 24 de ore, în zilele lucrătoare.</p>
+          <details class="intrebare">
+            <summary>Trebuie ca participanții să știe să joace?</summary>
+            <p>Nu. Antrenorul explică regulile la început, iar tabloul se face pe niveluri, ca să se distreze toată lumea.</p>
+          </details>
+          <details class="intrebare">
+            <summary>Puteți veni la sediul firmei?</summary>
+            <p>Da, dacă aveți un spațiu de cel puțin 6 x 10 m pentru fiecare masă. Aducem noi mesele și echipamentul.</p>
+          </details>
+          <details class="intrebare">
+            <summary>În ce orașe organizați evenimente?</summary>
+            <p>În orașele mari din țară. Pentru alte localități, scrie-ne în formular și vedem împreună.</p>
+          </details>
+        </div>
+
+        <div id="zona-formular">
+          <form class="formular-card" id="form-cerere" novalidate>
+            <div class="camp">
+              <label for="e-pachet">Pachet</label>
+              <select id="e-pachet" name="pachet"></select>
+            </div>
+            <div class="camp-dublu">
+              <div class="camp">
+                <label for="e-nume">Nume și prenume</label>
+                <input id="e-nume" name="nume" required autocomplete="name">
+              </div>
+              <div class="camp">
+                <label for="e-firma">Firma (opțional)</label>
+                <input id="e-firma" name="firma" autocomplete="organization">
+              </div>
+            </div>
+            <div class="camp-dublu">
+              <div class="camp">
+                <label for="e-email">Email</label>
+                <input id="e-email" name="email" type="email" required autocomplete="email">
+              </div>
+              <div class="camp">
+                <label for="e-telefon">Telefon</label>
+                <input id="e-telefon" name="telefon" type="tel" required autocomplete="tel" placeholder="07xx xxx xxx">
+              </div>
+            </div>
+            <div class="camp-dublu">
+              <div class="camp">
+                <label for="e-data">Data dorită</label>
+                <input id="e-data" name="data" type="date" required>
+              </div>
+              <div class="camp">
+                <label for="e-participanti">Număr de participanți</label>
+                <input id="e-participanti" name="participanti" type="number" min="2" required placeholder="ex. 25">
+              </div>
+            </div>
+            <div class="camp">
+              <label for="e-oras">Oraș</label>
+              <select id="e-oras" name="oras"></select>
+            </div>
+            <div class="camp">
+              <label for="e-mesaj">Detalii (opțional)</label>
+              <textarea id="e-mesaj" name="mesaj" placeholder="ex. Vrem și catering, avem 3 mese la birou."></textarea>
+            </div>
+            <p class="eroare" id="e-eroare" hidden></p>
+            <button class="buton buton-rosu" type="submit" style="width:100%">Trimite cererea</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="subsol"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/stocare.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/evenimente.js"></script>
+</body>
+</html>

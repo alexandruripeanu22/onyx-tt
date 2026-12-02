@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistentul ONYX | {nume}</title>
+  <meta name="description" content="Răspunde la 7 întrebări despre felul în care joci și află ce tip de jucător ești și ce paletă ONYX ți se potrivește.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="echipament.html">
+  <header id="antet"></header>
+
+  <main>
+    <section class="cap-pagina-onyx">
+      <div class="container">
+        <p class="marca-onyx mica" aria-hidden="true">ONYX</p>
+        <h1>Ce fel de jucător ești?</h1>
+        <p>Asistentul ONYX îți pune 7 întrebări despre felul în care joci. La final afli stilul tău și paleta ONYX potrivită. Durează cam un minut.</p>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <div class="container">
+        <div class="asistent" id="asistent">
+          <div class="cap-asistent">
+            <div class="avatar-asistent" aria-hidden="true">O</div>
+            <div>
+              <strong>Asistentul ONYX</strong>
+              <span id="stare-asistent">Întrebarea 1 din 7</span>
+            </div>
+            <button class="buton-text" type="button" id="reia" hidden>Ia-o de la capăt</button>
+          </div>
+          <div class="progres" aria-hidden="true"><span id="bara-progres"></span></div>
+          <div class="conversatie" id="conversatie" aria-live="polite"></div>
+          <div class="raspunsuri" id="raspunsuri"></div>
+        </div>
+        <p class="ajutor" style="max-width:720px;margin:14px auto 0;text-align:center">Asistentul funcționează pe baza unor reguli stabilite de jucători cu experiență: fiecare răspuns adaugă puncte la un stil (ofensiv, allround, defensiv) și la o înclinație (viteză, efect, control).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="subsol"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/stocare.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/onyx-comun.js"></script>
+  <script src="js/asistent.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Pozele antrenorilor (pătrate), cu numele din js/config.js, la ANTRENORI:
+viorel-filimon.jpg, andrei-filimon.jpg, bernadette-szocs.jpg
+Cât timp lipsește o poză, apar inițialele.

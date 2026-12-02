@@ -1,0 +1,8 @@
+Pune aici pozele paletelor ONYX, cu exact aceste nume:
+blitz.jpg, vortex.jpg, pulse.jpg, balance.jpg, wall.jpg, shadow.jpg
+A doua poză a fiecărei palete: blitz-2.jpg, vortex-2.jpg etc.
+Cât timp o poză lipsește, site-ul afișează desenul paletei.
+
+Opțional, poze pentru culori (altfel site-ul recolorează singur poza roșie):
+blitz-verde.jpg, blitz-mov.jpg, blitz-roz.jpg, blitz-bleu.jpg
+și la fel pentru vortex, pulse, balance, wall, shadow.

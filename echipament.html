@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echipament | {nume}</title>
+  <meta name="description" content="Cumpără și vinde echipament de tenis de masă, nou sau folosit, direct de la alți jucători.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="antet"></header>
+
+  <main>
+    <section class="titlu-pagina">
+      <div class="container">
+        <div>
+          <div>
+            <h1>Echipament</h1>
+            <p>Lemne, fețe, palete, tricouri și pantaloni, noi sau folosite, direct de la alți jucători, fără comision. Plus paletele noastre ONYX, gata asamblate.</p>
+          </div>
+          <button class="buton buton-rosu" type="button" id="adauga-produs">Adaugă un produs</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <div class="container">
+        <div class="taburi" role="group" aria-label="Tipul anunțului" id="taburi-tranzactie">
+          <button class="tab" type="button" data-tranzactie="" aria-pressed="true">Toate</button>
+          <button class="tab" type="button" data-tranzactie="vand" aria-pressed="false">De vânzare</button>
+          <button class="tab" type="button" data-tranzactie="cumpar" aria-pressed="false">Se caută</button>
+          <button class="tab tab-onyx" type="button" data-tranzactie="onyx" aria-pressed="false">Palete ONYX</button>
+        </div>
+
+        <!-- Paletele ONYX (brandul propriu), afișate la tabul „Palete ONYX” -->
+        <div id="zona-onyx" hidden>
+          <div class="banda-onyx">
+            <div>
+              <p class="marca-onyx" aria-hidden="true">ONYX</p>
+              <h2>Paleta potrivită pentru felul în care joci</h2>
+              <p>Șase palete preasamblate pentru începători și amatori, câte două pentru fiecare stil, între 459 și 549 de lei. Fața colorată la alegere, garanția primului meci și reduceri la mingi și antrenament.</p>
+            </div>
+            <a class="buton buton-rosu" href="asistent.html">Află ce paletă ți se potrivește</a>
+          </div>
+          <div id="recomandare-salvata"></div>
+          <div class="taburi taburi-mici" role="group" aria-label="Stilul de joc" id="taburi-stil">
+            <button class="tab" type="button" data-stil="" aria-pressed="true">Toate stilurile</button>
+            <button class="tab" type="button" data-stil="ofensiv" aria-pressed="false">Ofensiv</button>
+            <button class="tab" type="button" data-stil="allround" aria-pressed="false">Allround</button>
+            <button class="tab" type="button" data-stil="defensiv" aria-pressed="false">Defensiv</button>
+          </div>
+          <div class="grila-onyx" id="grila-onyx"></div>
+          <h2 style="margin-top:36px">Comparație rapidă</h2>
+          <div class="tabel-scroll">
+            <table class="tabel-comparatie" id="tabel-comparatie"></table>
+          </div>
+        </div>
+
+        <div id="zona-anunturi">
+        <form class="filtre filtre-echipament" id="filtre" onsubmit="return false">
+          <div class="camp-cautare">
+            <label for="f-cautare">Caută</label>
+            <input id="f-cautare" type="search" placeholder="ex. Tenergy, lemn allround">
+          </div>
+          <div>
+            <label for="f-categorie">Categorie</label>
+            <select id="f-categorie"></select>
+          </div>
+          <div>
+            <label for="f-stare">Stare</label>
+            <select id="f-stare"></select>
+          </div>
+          <div>
+            <label for="f-oras">Oraș</label>
+            <select id="f-oras"></select>
+          </div>
+          <div>
+            <label for="f-pret">Preț maxim: <span id="valoare-pret">1.000 lei</span></label>
+            <input id="f-pret" type="range" min="50" max="1000" step="10" value="1000">
+          </div>
+        </form>
+
+        <p class="rezultate-info" id="numar-rezultate" aria-live="polite"></p>
+        <div class="grila-produse" id="grila-produse"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="subsol"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/stocare.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/afisare.js"></script>
+  <script src="js/onyx-comun.js"></script>
+  <script src="js/onyx.js"></script>
+  <script src="js/echipament.js"></script>
+</body>
+</html>

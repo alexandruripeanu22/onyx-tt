@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunitate | {nume}</title>
+  <meta name="description" content="Anunțuri pentru parteneri de joc, antrenamente pentru amatori și copii și concursuri de tenis de masă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="antet"></header>
+
+  <main>
+    <section class="titlu-pagina">
+      <div class="container">
+        <div>
+          <div>
+            <h1>Comunitate</h1>
+            <p>Parteneri de joc și concursuri de amatori din toată țara, plus antrenamentele noastre pentru adulți și copii, la Sala ONYX.</p>
+          </div>
+          <button class="buton buton-rosu" type="button" id="posteaza">Postează un anunț</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <div class="container">
+        <div class="taburi" role="group" aria-label="Tipul anunțului" id="taburi"></div>
+
+        <div id="zona-programe"></div>
+
+        <div id="zona-anunturi">
+        <form class="filtre" id="filtre" onsubmit="return false">
+          <div class="camp-cautare">
+            <label for="f-cautare">Caută</label>
+            <input id="f-cautare" type="search" placeholder="ex. seara, robot, dublu">
+          </div>
+          <div>
+            <label for="f-oras">Oraș</label>
+            <select id="f-oras"></select>
+          </div>
+          <div>
+            <label for="f-nivel">Nivel</label>
+            <select id="f-nivel"></select>
+          </div>
+          <div>
+            <label for="f-ordine">Ordine</label>
+            <select id="f-ordine">
+              <option value="noi">Cele mai noi</option>
+              <option value="data">După data activității</option>
+            </select>
+          </div>
+        </form>
+
+        <p class="rezultate-info" id="numar-rezultate" aria-live="polite"></p>
+        <div class="lista-anunturi" id="lista-anunturi"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="subsol"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/stocare.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/afisare.js"></script>
+  <script src="js/antrenamente-comun.js"></script>
+  <script src="js/comunitate.js"></script>
+</body>
+</html>

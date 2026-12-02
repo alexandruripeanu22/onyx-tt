@@ -1,0 +1,4 @@
+Pozele din partea de sus a primei pagini (jucători decupați, fără fundal):
+jucator.png    = băiatul, în stânga
+jucatoare.png  = fata, în dreapta (acum: Bernadette Szőcs)
+Poți pune și .jpg cu fundal: trimite-mi-le și le decupez eu.
