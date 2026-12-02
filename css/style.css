@@ -1509,3 +1509,4 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
 .card-pret.activ > .buton, .card-pret.activ > .butoane-contact,
 .card-pret:focus-within > .buton, .card-pret:focus-within > .butoane-contact { opacity: 1; pointer-events: auto; transform: none; }
 .card-pret > .buton { align-self: flex-start; }
+.card-pret.privat > .butoane-contact { opacity: 1; pointer-events: auto; transform: none; }
