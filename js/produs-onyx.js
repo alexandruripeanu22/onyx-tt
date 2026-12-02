@@ -150,7 +150,38 @@ function afiseazaPagina() {
     zona.innerHTML = `<section class="sectiune"><div class="container"><div class="gol"><strong>Paleta nu a fost găsită.</strong>Întoarce-te la <a href="echipament.html?arata=onyx">gama ONYX</a>.</div></div></section>`;
     return;
   }
-  document.title = `${paleta.nume} | ${SITE.nume}`;
+  seteazaSEO({
+    titlu: `${paleta.nume}, paletă de tenis de masă ${STILURI_ONYX[paleta.stil].toLowerCase()} | ${SITE.nume}`,
+    descriere: `${paleta.nume}: ${paleta.profil.toLowerCase()}, ${formatPret(paleta.pret)}. ${paleta.descriere}`,
+    cale: `produs-onyx.html?id=${paleta.id}`,
+    imagine: `img/onyx/${paleta.id}.jpg`,
+    date: [
+      {
+        "@type": "Product",
+        name: paleta.nume,
+        description: paleta.descriere,
+        image: [`${SITE.url}img/onyx/${paleta.id}.jpg`, `${SITE.url}img/onyx/${paleta.id}-2.jpg`],
+        sku: `ONYX-${paleta.id.toUpperCase()}`,
+        brand: { "@type": "Brand", name: "ONYX" },
+        category: "Palete de tenis de masă",
+        offers: {
+          "@type": "Offer",
+          url: `${SITE.url}produs-onyx.html?id=${paleta.id}`,
+          priceCurrency: "RON",
+          price: paleta.pret,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "RO",
+            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 30,
+          },
+        },
+      },
+      firimituri([["Acasă", ""], ["Echipament", "echipament.html"], ["Palete ONYX", "echipament.html?arata=onyx"], [paleta.nume, `produs-onyx.html?id=${paleta.id}`]]),
+    ],
+  });
   const p = paleta;
   const alt = paletaOnyx({ blitz: "vortex", vortex: "blitz", pulse: "balance", balance: "pulse", wall: "shadow", shadow: "wall" }[p.id]);
   const poze = pozeleProdusului(p);

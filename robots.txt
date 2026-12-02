@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexandruripeanu22.github.io/onyx-tt/sitemap.xml

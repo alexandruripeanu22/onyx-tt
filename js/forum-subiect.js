@@ -100,7 +100,11 @@ function afiseaza() {
       '<p style="text-align:center"><a class="buton buton-contur" href="recenzii.html">Înapoi la forum</a></p>';
     return;
   }
-  document.title = `${s.titlu} | Forum ${SITE.nume}`;
+  seteazaSEO({
+    titlu: `${s.titlu} | Forum ${SITE.nume}`,
+    descriere: s.text,
+    cale: `forum-subiect.html?id=${encodeURIComponent(s.id)}`,
+  });
 
   const toate = raspunsuriLa(s.id);
   const rep = reputatii();

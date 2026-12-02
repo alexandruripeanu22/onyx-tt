@@ -104,7 +104,24 @@ function afiseaza() {
     return;
   }
   const p = program;
-  document.title = `${p.titlu}, ${p.subtitlu} | ${SITE.nume}`;
+  seteazaSEO({
+    titlu: `${p.titlu}, ${p.subtitlu.toLowerCase()} | ${SALA_ONYX.nume}, ${SALA_ONYX.oras}`,
+    descriere: `${p.titlu} (${p.subtitlu.toLowerCase()}, ${p.varsta}) la ${SALA_ONYX.nume}: ${randuriOrar(p).join(", ").toLowerCase()}. Grupe de maxim ${p.grupMax} persoane, de la ${pretPeSedintaAbonament(p)} lei ședința. Prima ședință e gratuită.`,
+    cale: `antrenament.html?id=${p.id}`,
+    imagine: `img/antrenori/${p.antrenori[0]}.jpg`,
+    date: [
+      {
+        "@type": "SportsActivityLocation",
+        name: SALA_ONYX.nume,
+        sport: "Tenis de masă",
+        telephone: CONTACT_ANTRENAMENTE.telefon,
+        url: SITE.url + linkProgram(p.id),
+        address: { "@type": "PostalAddress", streetAddress: SALA_ONYX.adresa, addressLocality: SALA_ONYX.oras, addressCountry: "RO" },
+        priceRange: `${pretPeSedintaAbonament(p)}-${p.pretSedinta} lei/ședință`,
+      },
+      firimituri([["Acasă", ""], ["Comunitate", "comunitate.html"], [`${p.titlu}, ${p.subtitlu}`, `antrenament.html?id=${p.id}`]]),
+    ],
+  });
   const ant = p.antrenori.map(antrenor);
   const pachete = PACHETE_PROMO.filter((x) => x.pentru.includes(p.public));
   const altele = PROGRAME_ANTRENAMENT.filter((x) => x.id !== p.id);

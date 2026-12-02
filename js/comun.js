@@ -227,6 +227,47 @@ function ceAutentificare(dupa) {
   });
 }
 
+/* ---------- SEO pentru paginile generate din JavaScript ----------
+   Actualizează titlul, descrierea, adresa canonică și previzualizarea
+   la distribuire, și adaugă date structurate (Schema.org) pentru Google. */
+function seteazaMeta(selector, atribut, valoare) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement(selector.startsWith("link") ? "link" : "meta");
+    const m = selector.match(/\[(\w+(?::\w+)?)="([^"]+)"\]/);
+    if (m) el.setAttribute(m[1], m[2]);
+    document.head.appendChild(el);
+  }
+  el.setAttribute(atribut, valoare);
+}
+function seteazaSEO({ titlu, descriere, cale, imagine, date }) {
+  const url = SITE.url + (cale || "");
+  if (titlu) {
+    document.title = titlu;
+    seteazaMeta('meta[property="og:title"]', "content", titlu);
+  }
+  if (descriere) {
+    const d = descriere.length > 158 ? descriere.slice(0, 155).replace(/\s+\S*$/, "") + "..." : descriere;
+    seteazaMeta('meta[name="description"]', "content", d);
+    seteazaMeta('meta[property="og:description"]', "content", d);
+  }
+  seteazaMeta('link[rel="canonical"]', "href", url);
+  seteazaMeta('meta[property="og:url"]', "content", url);
+  if (imagine) seteazaMeta('meta[property="og:image"]', "content", SITE.url + imagine);
+  (date || []).forEach((obiect) => {
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify({ "@context": "https://schema.org", ...obiect });
+    document.head.appendChild(s);
+  });
+}
+function firimituri(lista) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: lista.map(([nume, cale], i) => ({ "@type": "ListItem", position: i + 1, name: nume, item: SITE.url + cale })),
+  };
+}
+
 /* ---------- Iconița din tab-ul browserului ---------- */
 (function () {
   const l = document.createElement("link");

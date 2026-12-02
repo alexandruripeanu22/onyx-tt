@@ -6,6 +6,7 @@
 
 const SITE = {
   nume: "OnYx TT",
+  url: "https://alexandruripeanu22.github.io/onyx-tt/", // adresa publică (se schimbă aici dacă muți site-ul)
   slogan: "Platforma jucătorilor amatori de tenis de masă din România",
   email: "contact@exemplu.ro",
   telefon: "07xx xxx xxx",
