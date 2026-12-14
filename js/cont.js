@@ -101,7 +101,9 @@ function afiseazaCont() {
         <div class="bloc-cont">
           <h2>Comenzile mele ONYX</h2>
           ${comenzi.length
-            ? comenzi.map((c) => rand(`${c.cantitate} × ${c.paleta}${c.culoare ? ", negru și " + c.culoare.toLowerCase() : ""}`,
+            ? comenzi.map((c) => rand(c.produse
+                ? c.produse.map((x) => `${x.cantitate} × ${x.paleta}, negru și ${x.culoare.toLowerCase()}`).join("; ")
+                : `${c.cantitate} × ${c.paleta}${c.culoare ? ", negru și " + c.culoare.toLowerCase() : ""}`,
                 `${c.extra && c.extra.length ? "Plus: " + esc(c.extra.join(", ")) + "<br>" : ""}Comanda ${esc(c.numar)} · ${esc(formatPret(c.total))} · ${esc(c.plata)} · ${esc(timpScurs(c.creat))} · status: ${esc(c.status)}`, "")).join("")
             : stareGoala("Nu ai comandat nicio paletă ONYX.", "Găsești toată gama în pagina Palete ONYX.")}
         </div>

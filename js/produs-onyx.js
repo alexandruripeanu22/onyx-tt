@@ -76,7 +76,7 @@ function cereAutentificarePentruRecenzie() {
 }
 
 function deschideFormularRecenzieOnyx(u) {
-  const aComandat = DB.toate("comenzi").some((c) => c.autorEmail === u.email && c.paletaId === paleta.id);
+  const aComandat = DB.toate("comenzi").some((c) => c.autorEmail === u.email && (c.paletaId === paleta.id || (c.produse || []).some((x) => x.paletaId === paleta.id)));
   const steleInput = [5, 4, 3, 2, 1].map((n) => `
     <input type="radio" id="nota-${n}" name="nota" value="${n}">
     <label for="nota-${n}" title="${n} din 5">★<span class="vizual-ascuns">${n} stele</span></label>`).join("");
@@ -224,6 +224,7 @@ function afiseazaPagina() {
 
             <div class="butoane-produs">
               <button class="buton buton-rosu" type="button" id="comanda-produs">Comandă acum</button>
+              <button class="buton buton-albastru" type="button" id="cos-produs">${ICON_COS} Adaugă în coș</button>
               <a class="buton buton-contur" href="asistent.html">Nu știi dacă ți se potrivește? Fă testul</a>
             </div>
             ${blocGarantie()}
@@ -302,6 +303,7 @@ function afiseazaPagina() {
   }));
 
   document.getElementById("comanda-produs").addEventListener("click", () => deschideComandaOnyx(p.id, culoareAleasa));
+  document.getElementById("cos-produs").addEventListener("click", () => adaugaPaletaInCos(p.id, culoareAleasa));
   zona.addEventListener("click", (e) => {
     if (e.target.id !== "scrie-recenzie") return;
     const u = utilizatorCurent();

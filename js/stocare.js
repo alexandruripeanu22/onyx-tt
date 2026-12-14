@@ -19,6 +19,7 @@ const CHEI = {
   forumVersiune: "att_forum_versiune",
   inscrieri: "att_inscrieri_antrenamente",
   utilizator: "att_utilizator",
+  cos: "att_cos_onyx",
   initializat: "att_initializat_v4",
 };
 

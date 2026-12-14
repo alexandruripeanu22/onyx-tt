@@ -1510,3 +1510,107 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
 .card-pret:focus-within > .buton, .card-pret:focus-within > .butoane-contact { opacity: 1; pointer-events: auto; transform: none; }
 .card-pret > .buton { align-self: flex-start; }
 .card-pret.privat > .butoane-contact { opacity: 1; pointer-events: auto; transform: none; }
+
+/* ===== Coșul de cumpărături ===== */
+.buton-albastru { background: var(--albastru); color: #fff; }
+.buton-albastru:hover { background: #1c46b3; }
+.buton .icon-cos, .buton svg { flex: none; }
+.buton-albastru svg { width: 17px; height: 17px; margin-right: 8px; }
+.buton-adauga-cos { width: 100%; margin-top: 10px; }
+.buton-lat { width: 100%; }
+
+.buton-cos { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; color: #e9ecf1; border-radius: 3px; }
+.buton-cos:hover, .buton-cos[aria-current="page"] { color: var(--rosu); }
+.numar-cos { position: absolute; top: 2px; right: 0; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--rosu); color: #fff; font-size: .7rem; font-weight: 800; line-height: 19px; text-align: center; }
+.numar-cos.salt { animation: salt-cos .35s ease; }
+@keyframes salt-cos { 50% { transform: scale(1.35); } }
+
+.notificare { position: fixed; right: 20px; bottom: 20px; z-index: 1000; display: flex; align-items: center; gap: 12px; max-width: 440px; padding: 14px 16px; background: #15171c; color: var(--text); border: 1px solid #2c3038; border-left: 3px solid var(--rosu); border-radius: 4px; box-shadow: 0 14px 40px rgba(0,0,0,.5); transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.notificare.vizibila { opacity: 1; transform: none; pointer-events: auto; }
+.notificare svg { color: var(--rosu); display: block; }
+.notificare .buton { flex: none; }
+
+.aranjare-cos { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+.lista-cos { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
+.rand-cos { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto 110px 32px; align-items: center; gap: 18px; padding: 14px; background: var(--suprafata); border: 1px solid #262930; border-radius: 4px; }
+.poza-rand-cos { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; background: #0d0e11; border-radius: 3px; overflow: hidden; }
+.poza-rand-cos img, .poza-rand-cos svg { width: 100%; height: 100%; object-fit: contain; }
+.info-rand-cos { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.nume-rand-cos { font-family: var(--font-titlu); font-style: italic; font-weight: 800; font-size: 1.35rem; color: #fff; text-transform: uppercase; line-height: 1.1; }
+.nume-rand-cos:hover { color: var(--rosu); }
+.culoare-rand-cos { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-slab); }
+.culoare-rand-cos select { width: auto; padding: 5px 8px; font-size: .85rem; }
+.pret-bucata { font-size: .82rem; color: var(--text-slab); }
+.cantitate-cos { display: inline-flex; align-items: center; border: 1px solid #343842; border-radius: 3px; }
+.cantitate-cos button { width: 34px; height: 36px; background: none; border: none; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.cantitate-cos button:hover:not(:disabled) { color: var(--rosu); }
+.cantitate-cos button:disabled { opacity: .3; cursor: default; }
+.cantitate-cos span { min-width: 26px; text-align: center; font-weight: 800; }
+.suma-rand-cos { font-family: var(--font-titlu); font-size: 1.35rem; text-align: right; color: #fff; }
+.sterge-rand-cos { width: 32px; height: 32px; background: none; border: 1px solid transparent; border-radius: 3px; color: var(--text-slab); font-size: 1.4rem; cursor: pointer; }
+.sterge-rand-cos:hover { color: var(--rosu); border-color: #3a2226; }
+.extra-cos { margin-bottom: 20px; }
+.sumar-cos { position: sticky; top: 100px; padding: 22px; background: var(--suprafata); border: 1px solid #262930; border-top: 3px solid var(--rosu); border-radius: 4px; display: flex; flex-direction: column; gap: 14px; }
+.sumar-cos h2 { font-size: 1.6rem; margin: 0; }
+.sumar-cos .total-comanda { margin: 0; }
+.sumar-cos .ajutor { margin: 0; }
+.livrare-ok { color: #6fd58f !important; }
+.cos-gol { text-align: center; max-width: 520px; margin: 20px auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cos-gol h2 { margin: 0; }
+.cos-gol p { color: var(--text-slab); margin: 0 0 8px; }
+.icon-cos-gol { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--suprafata); color: var(--rosu); }
+.icon-cos-gol svg { width: 40px; height: 40px; }
+
+@media (max-width: 900px) {
+  .aranjare-cos { grid-template-columns: 1fr; }
+  .sumar-cos { position: static; }
+}
+@media (max-width: 600px) {
+  .rand-cos { grid-template-columns: 72px minmax(0, 1fr) 28px; gap: 10px 12px; }
+  .poza-rand-cos { width: 72px; height: 72px; grid-row: span 2; }
+  .sterge-rand-cos { grid-column: 3; grid-row: 1; }
+  .cantitate-cos { grid-column: 2; }
+  .suma-rand-cos { grid-column: 2 / 4; grid-row: 2; justify-self: end; }
+  .notificare { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+
+/* ===== Despre noi ===== */
+.despre-fondator { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: center; }
+.poza-fondator { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: radial-gradient(ellipse at 30% 0%, #2456d6 0%, #0d1f55 50%, #07080a 100%); border: 1px solid #262930; }
+.poza-fondator img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.initiale-fondator { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-titlu); font-style: italic; font-weight: 900; font-size: 7rem; color: #ffffff22; }
+.poza-fondator figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 20px; background: linear-gradient(transparent, rgba(0,0,0,.85)); display: flex; flex-direction: column; }
+.poza-fondator figcaption strong { font-size: 1.15rem; color: #fff; }
+.poza-fondator figcaption span { color: var(--rosu); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.text-fondator h2 { margin-top: 0; }
+.text-fondator p { max-width: 62ch; }
+.despre-scop { max-width: 760px; margin: 0 auto 32px; text-align: center; }
+.grila-scop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.grila-scop li { display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--suprafata); border: 1px solid #262930; border-top: 3px solid var(--albastru); border-radius: 4px; }
+.grila-scop li:nth-child(even) { border-top-color: var(--rosu); }
+.grila-scop strong { font-family: var(--font-titlu); font-style: italic; text-transform: uppercase; font-size: 1.2rem; color: #fff; }
+.grila-scop span { color: var(--text-slab); font-size: .95rem; }
+.grila-valori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grila-valori article { padding: 26px 24px; background: var(--suprafata); border: 1px solid #262930; border-radius: 4px; }
+.grila-valori h3 { margin: 6px 0 8px; font-size: 1.25rem; }
+.grila-valori p { margin: 0; color: var(--text-slab); }
+.nr-valoare { font-family: var(--font-titlu); font-style: italic; font-weight: 900; font-size: 2.4rem; color: var(--rosu); line-height: 1; }
+@media (max-width: 900px) {
+  .despre-fondator { grid-template-columns: 1fr; gap: 28px; }
+  .poza-fondator { max-width: 340px; width: 100%; margin: 0 auto; }
+  .grila-scop { grid-template-columns: 1fr 1fr; }
+  .grila-valori { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .grila-scop { grid-template-columns: 1fr; } }
+.nume-rand-cos, .nume-rand-cos:hover { text-decoration: none; }
+@media (max-width: 600px) {
+  .rand-cos { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: "poza info sterge" "cant cant suma"; gap: 12px; }
+  .poza-rand-cos { grid-area: poza; align-self: start; }
+  .info-rand-cos { grid-area: info; align-items: stretch; }
+  .info-rand-cos > .eticheta { align-self: flex-start; }
+  .sterge-rand-cos { grid-area: sterge; align-self: start; }
+  .cantitate-cos { grid-area: cant; justify-self: start; }
+  .suma-rand-cos { grid-area: suma; align-self: center; }
+  .culoare-rand-cos { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
+  .culoare-rand-cos select { width: 100%; }
+}

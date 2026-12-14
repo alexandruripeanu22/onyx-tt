@@ -19,6 +19,7 @@ const PAGINI = [
   { fisier: "echipament.html", nume: "Echipament" },
   { fisier: "recenzii.html", nume: "Forum" },
   { fisier: "evenimente.html", nume: "Evenimente" },
+  { fisier: "despre.html", nume: "Despre noi" },
 ];
 
 function paginaCurenta() {
@@ -295,6 +296,9 @@ function afiseazaAntet() {
         <ul class="meniu-dreapta">${dreapta.map(link).join("")}</ul>
       </nav>
       <div class="antet-cont">
+        <a class="buton-cos" href="cos.html" ${curenta === "cos.html" ? 'aria-current="page"' : ""} aria-label="Coșul de cumpărături">
+          ${ICON_COS}<span class="numar-cos" id="numar-cos" hidden></span>
+        </a>
         ${u
           ? `<a class="buton buton-rosu buton-mic" href="cont.html" ${curenta === "cont.html" ? 'aria-current="page"' : ""}>Contul meu</a>`
           : `<button class="buton buton-rosu buton-mic" type="button" id="buton-intra">Intră în cont</button>`}
@@ -313,8 +317,63 @@ function afiseazaAntet() {
     window.addEventListener("scroll", verifica, { passive: true });
     verifica();
   }
+  actualizeazaNumarCos();
   const intra = antet.querySelector("#buton-intra");
   if (intra) intra.addEventListener("click", () => ceAutentificare(() => (location.href = "cont.html")));
+}
+
+/* ---------- Coșul de cumpărături ONYX ----------
+   Fiecare rând din coș: { id: paleta, culoare, cantitate }.
+   Același model în aceeași culoare se adună pe un singur rând. */
+const ICON_COS = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor"/></svg>';
+const MAX_BUCATI_RAND = 5;
+
+function citesteCos() {
+  return citeste(CHEI.cos, []);
+}
+
+function salveazaCos(cos) {
+  salveaza(CHEI.cos, cos);
+  actualizeazaNumarCos();
+}
+
+function bucatiInCos() {
+  return citesteCos().reduce((s, r) => s + r.cantitate, 0);
+}
+
+function adaugaInCos(id, culoare = "rosu", cantitate = 1) {
+  const cos = citesteCos();
+  const rand = cos.find((r) => r.id === id && r.culoare === culoare);
+  if (rand) rand.cantitate = Math.min(MAX_BUCATI_RAND, rand.cantitate + cantitate);
+  else cos.push({ id, culoare, cantitate: Math.min(MAX_BUCATI_RAND, cantitate) });
+  salveazaCos(cos);
+}
+
+function actualizeazaNumarCos() {
+  const el = document.getElementById("numar-cos");
+  if (!el) return;
+  const n = bucatiInCos();
+  el.textContent = n;
+  el.hidden = n === 0;
+  el.classList.remove("salt");
+  void el.offsetWidth; // repornește animația
+  if (n) el.classList.add("salt");
+}
+
+/* Mesaj scurt în colțul ecranului, ex. „Adăugat în coș” */
+function arataNotificare(html) {
+  let n = document.getElementById("notificare");
+  if (!n) {
+    n = document.createElement("div");
+    n.id = "notificare";
+    n.className = "notificare";
+    n.setAttribute("role", "status");
+    document.body.appendChild(n);
+  }
+  n.innerHTML = html;
+  n.classList.add("vizibila");
+  clearTimeout(arataNotificare.t);
+  arataNotificare.t = setTimeout(() => n.classList.remove("vizibila"), 4000);
 }
 
 function afiseazaSubsol() {

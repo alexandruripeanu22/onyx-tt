@@ -64,6 +64,7 @@ function cardOnyx(p, recomandata) {
           <a class="buton buton-contur buton-mic" href="${linkProdusOnyx(p.id)}">Detalii</a>
           <button class="buton buton-rosu buton-mic" type="button" data-comanda-onyx="${p.id}">Comandă</button>
         </div>
+        <button class="buton buton-albastru buton-mic buton-adauga-cos" type="button" data-cos-onyx="${p.id}">${ICON_COS} Adaugă în coș</button>
       </div>
     </article>`;
 }
@@ -368,7 +369,38 @@ function activeazaCarduriOnyx(container) {
   container.addEventListener("click", (e) => {
     const det = e.target.closest("[data-detalii-onyx]");
     if (det) { deschideDetaliiOnyx(det.dataset.detaliiOnyx); return; }
+    const cos = e.target.closest("[data-cos-onyx]");
+    if (cos) { adaugaPaletaInCos(cos.dataset.cosOnyx, "rosu"); return; }
     const com = e.target.closest("[data-comanda-onyx]");
     if (com) deschideComandaOnyx(com.dataset.comandaOnyx, com.dataset.culoare);
   });
+}
+
+/* ---------- Coșul ---------- */
+function adaugaPaletaInCos(id, culoare) {
+  const p = paletaOnyx(id);
+  adaugaInCos(id, culoare || "rosu");
+  const c = culoareOnyx(culoare);
+  arataNotificare(`
+    <span>${ICON_COS}</span>
+    <span><strong>${esc(p.nume)}</strong> (negru și ${esc(c.nume.toLowerCase())}) a fost adăugată în coș.</span>
+    <a class="buton buton-rosu buton-mic" href="cos.html">Vezi coșul</a>`);
+}
+
+/* Prețurile din coș: fiecare rând, extra-urile bifate, livrarea și totalul */
+function totalCos(cos, extraIds) {
+  const randuri = cos.map((r) => {
+    const p = paletaOnyx(r.id);
+    if (!p) return null;
+    const pretBucata = p.pret + (r.culoare !== "rosu" ? PRET_CULOARE : 0);
+    return { ...r, p, culoareObj: culoareOnyx(r.culoare), pretBucata, suma: pretBucata * r.cantitate };
+  }).filter(Boolean);
+  const palete = randuri.reduce((s, r) => s + r.suma, 0);
+  const extra = EXTRA_ONYX.filter((x) => (extraIds || []).includes(x.id));
+  const sumaExtra = extra.reduce((s, x) => s + x.pret, 0);
+  const economie = extra.reduce((s, x) => s + (x.pretNormal - x.pret), 0);
+  const subtotal = palete + sumaExtra;
+  const livrare = !randuri.length || subtotal >= LIVRARE_GRATUITA_PESTE ? 0 : COST_LIVRARE;
+  return { randuri, palete, extra, sumaExtra, economie, subtotal, livrare, total: subtotal + livrare,
+    bucati: randuri.reduce((s, r) => s + r.cantitate, 0) };
 }
