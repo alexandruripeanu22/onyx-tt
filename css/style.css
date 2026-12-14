@@ -1409,7 +1409,7 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
   .meniu ul { flex-direction: column; }
   .meniu .logo { display: none; }
   .meniu-stanga, .meniu-dreapta { justify-content: flex-start; }
-  .antet .container::before { content: ""; order: 1; width: 120px; height: 46px; background: url("../img/logo/logo-inchis.png") center / contain no-repeat; }
+  .logo-mobil { display: flex; order: 1; align-items: center; justify-content: center; width: 120px; height: 46px; }
   .despre { grid-template-columns: 1fr; }
   .banda-cta .container { grid-template-columns: 1fr; padding-top: 40px; }
   .poza-cta { justify-self: center; margin: 0 0 -40px; max-width: 320px; }
@@ -1614,3 +1614,8 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
   .culoare-rand-cos { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
   .culoare-rand-cos select { width: 100%; }
 }
+
+/* logo-ul de pe telefon: duce la pagina principală */
+.logo-mobil { display: none; }
+.logo-mobil img { max-width: 100%; max-height: 100%; width: auto; height: 46px; display: block; }
+@media (max-width: 820px) { .logo-mobil { display: flex; } }

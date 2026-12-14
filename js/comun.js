@@ -290,6 +290,7 @@ function afiseazaAntet() {
       <button class="buton-meniu" type="button" aria-expanded="false" aria-controls="meniu-principal">
         <span aria-hidden="true">☰</span> Meniu
       </button>
+      <a class="logo-mobil" href="index.html"><img src="img/logo/logo-inchis.png" alt="${esc(SITE.nume)}, pagina principală"></a>
       <nav class="meniu" id="meniu-principal" aria-label="Meniul principal">
         <ul class="meniu-stanga">${stanga.map(link).join("")}</ul>
         <a class="logo" href="index.html"><img src="img/logo/logo-inchis.png" alt="${esc(SITE.nume)}, pagina principală" onerror="this.outerHTML=LOGO_SVG"></a>
