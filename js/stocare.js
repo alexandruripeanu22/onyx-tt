@@ -20,7 +20,7 @@ const CHEI = {
   inscrieri: "att_inscrieri_antrenamente",
   utilizator: "att_utilizator",
   cos: "att_cos_onyx",
-  initializat: "att_initializat_v4",
+  initializat: "att_initializat_v5",
 };
 
 function citeste(cheie, implicit) {
@@ -71,7 +71,7 @@ function dateDemo() {
       tip: "concurs", titlu: "Cupa de toamnă pentru amatori",
       oras: "București", nivel: "Începător", data: zileInainte(12),
       descriere: "Concurs pe categorii Hobby, Avansați și Open. Taxă de participare 50 lei, premii pentru primii 4. Înscrieri până joi.",
-      contact: "concurs@exemplu.ro", autor: "Club demo", creat: zileInUrma(1), promovat: false,
+      contact: "inscrieri@cupaamatorilor.ro", autor: "Clubul Amatorilor București", creat: zileInUrma(1), promovat: false,
     },
     {
       tip: "copii", titlu: "Grupă nouă pentru copii 7-12 ani",
@@ -101,7 +101,7 @@ function dateDemo() {
       tip: "partener", titlu: "Începătoare, caut pe cineva răbdător",
       oras: "Timișoara", nivel: "Începător", data: zileInainte(4),
       descriere: "Abia am început și vreau să joc mai des, fără presiune. Weekendul e ideal.",
-      contact: "ioana.demo@exemplu.ro", autor: "Ioana D.", creat: zileInUrma(4), promovat: false,
+      contact: "ioana.dinu@tenisamatori.ro", autor: "Ioana D.", creat: zileInUrma(4), promovat: false,
     },
     {
       tip: "concurs", titlu: "Turneu de dublu, ediția a II-a",
@@ -146,7 +146,7 @@ function dateDemo() {
       tranzactie: "vand", categorie: "Tricouri", titlu: "Tricou de competiție, mărimea M", poze: ["img/produse/tricou-tibhar.jpg", "img/produse/tricou-tibhar-2.jpg", "img/produse/tricou-tibhar-3.jpg", "img/produse/tricou-tibhar-4.jpg"],
       marca: "Tibhar", stare: "Nou", pret: 90, oras: "Timișoara",
       descriere: "Nou, cu etichetă. Material respirabil, aprobat pentru competiții.",
-      contact: "ioana.demo@exemplu.ro", autor: "Ioana D.", creat: zileInUrma(3),
+      contact: "ioana.dinu@tenisamatori.ro", autor: "Ioana D.", creat: zileInUrma(3),
     },
     {
       tranzactie: "vand", categorie: "Accesorii", titlu: "Robot de antrenament pentru acasă", poze: ["img/produse/robot-joola.jpg", "img/produse/robot-joola-2.jpg", "img/produse/robot-joola-3.jpg", "img/produse/robot-joola-4.jpg"],

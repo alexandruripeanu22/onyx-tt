@@ -8,17 +8,17 @@ const SITE = {
   nume: "OnYx TT",
   url: "https://alexandruripeanu22.github.io/onyx-tt/", // adresa publică (se schimbă aici dacă muți site-ul)
   slogan: "Platforma jucătorilor amatori de tenis de masă din România",
-  email: "contact@exemplu.ro",
-  telefon: "07xx xxx xxx",
+  email: "contact@onyxtt.ro",
+  telefon: "0764 910 050",
 };
 
 /* Datele firmei, obligatorii în subsolul oricărui site care vinde online.
    ATENȚIE: sunt exemple. Înlocuiește-le cu datele reale ale firmei. */
 const FIRMA = {
   denumire: "ONYX TT SRL",
-  cui: "RO00000000",
-  regCom: "J40/0000/2026",
-  sediu: "Str. Exemplu nr. 10, București",
+  cui: "RO43643042",
+  regCom: "J40/18452/2026",
+  sediu: "Str. Cozla nr. 10, Sector 3, București",
 };
 
 /* Liste folosite în formulare și filtre */
@@ -213,12 +213,10 @@ const PRAG_ASCUNDERE = 3; // după atâtea raportări, mesajul se ascunde pentru
    Antrenamentele sunt doar ale noastre: la Sala ONYX,
    cu antrenorii noștri. Utilizatorii nu pot posta
    anunțuri de antrenament.
-   ATENȚIE: adresa și telefonul de mai jos sunt exemple.
-   Înlocuiește-le cu datele reale.
    ========================================================= */
 const SALA_ONYX = {
   nume: "Sala ONYX",
-  adresa: "Str. Exemplu nr. 10",
+  adresa: "Str. Cozla nr. 10, Sector 3",
   oras: "București",
   program: "Luni-Vineri 16:00-22:00 · Sâmbătă 9:00-14:00",
   dotari: [
