@@ -136,7 +136,6 @@ function deschideFinalizare() {
         <label class="optiune-plata"><input type="radio" name="plata" value="Ramburs la curier" checked> Ramburs, la curier</label>
         <label class="optiune-plata"><input type="radio" name="plata" value="Card la livrare"> Card, la livrare</label>
       </fieldset>
-      <p class="ajutor">Comanda este simulată în acest proiect: nu se plătește și nu se livrează nimic.</p>
       <p class="eroare" id="c-eroare" hidden></p>
       <div class="subsol-dialog">
         <button class="buton buton-contur" type="button" onclick="inchideDialog()">Înapoi la coș</button>

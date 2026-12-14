@@ -76,7 +76,7 @@ function afiseazaCont() {
         <div style="display:grid;gap:8px">
           <a class="buton buton-rosu" href="comunitate.html#posteaza">Postează un anunț</a>
           <button class="buton buton-contur" type="button" id="iesi">Ieși din cont</button>
-          <button class="buton-text" type="button" id="reseteaza">Readu datele demonstrative</button>
+          <button class="buton-text" type="button" id="reseteaza">Resetează datele site-ului</button>
         </div>
       </aside>
 
@@ -162,7 +162,6 @@ function promoveaza(id) {
   deschideDialog("Promovează anunțul", `
     <p>Anunțul <strong>${esc(a.titlu)}</strong> va apărea primul în lista de anunțuri, cu eticheta „Promovat”, timp de 7 zile.</p>
     <p class="pret" style="font-family:var(--font-titlu);font-size:2.2rem;font-weight:700;color:var(--rosu);margin:0 0 8px">${PRET_PROMOVARE} lei</p>
-    <p class="ajutor">Plata este simulată în acest proiect: nu se introduc date de card și nu se percepe nimic.</p>
     <div class="subsol-dialog">
       <button class="buton buton-contur" type="button" onclick="inchideDialog()">Renunță</button>
       <button class="buton buton-rosu" type="button" id="confirma-promovare">Promovează pentru ${PRET_PROMOVARE} lei</button>
@@ -199,10 +198,10 @@ document.addEventListener("DOMContentLoaded", () => {
       afiseazaCont();
       notifica("Ai ieșit din cont");
     }
-    if (e.target.id === "reseteaza" && confirm("Readuci anunțurile, produsele și recenziile demonstrative? Ce ai adăugat tu se va șterge.")) {
+    if (e.target.id === "reseteaza" && confirm("Readuci anunțurile, produsele și recenziile la varianta inițială? Ce ai adăugat tu se va șterge.")) {
       initializeazaDate(true);
       afiseazaCont();
-      notifica("Datele demonstrative au fost readuse");
+      notifica("Datele site-ului au fost resetate");
     }
   });
 });

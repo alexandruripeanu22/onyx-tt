@@ -65,7 +65,7 @@ function deschideInscriere(p, tipCerere) {
         <label for="i-mesaj">Ceva ce ar trebui să știm? (opțional)</label>
         <textarea id="i-mesaj" name="mesaj" rows="3" maxlength="400" placeholder="ex. a mai jucat puțin în vacanță"></textarea>
       </div>
-      <p class="ajutor">Te sunăm în aceeași zi ca să confirmăm locul. Înscrierea este simulată în acest proiect.</p>
+      <p class="ajutor">Te sunăm în aceeași zi ca să confirmăm locul.</p>
       <p class="eroare" id="i-eroare" hidden></p>
       <div class="subsol-dialog">
         <button class="buton buton-contur" type="button" onclick="inchideDialog()">Renunță</button>

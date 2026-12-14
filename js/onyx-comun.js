@@ -296,7 +296,6 @@ function deschideComandaOnyx(id, culoareInitiala) {
       </fieldset>
       <div class="total-comanda" id="total-comanda" aria-live="polite"></div>
       ${blocGarantie()}
-      <p class="ajutor">Comanda este simulată în acest proiect: nu se plătește și nu se livrează nimic.</p>
       <p class="eroare" id="o-eroare" hidden></p>
       <div class="subsol-dialog">
         <button class="buton buton-contur" type="button" onclick="inchideDialog()">Renunță</button>
